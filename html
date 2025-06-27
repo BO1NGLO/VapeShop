@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Магазин</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #111; color: white; }
+    .item { margin-bottom: 20px; }
+    button { padding: 10px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h1>🛒 ВЕЙП ШОП</h1>
+
+  <div class="item">
+    <h3> — ЖИДКОСТИ</h3>
+    <button onclick="addToCart('Trap Vibe')">Купить</button>
+  </div>
+
+  <div class="item">
+    <h3> CatsWill — Кислая малиновая газировка</h3>
+    <button onclick="addToCart('Chill Waves')">Купить</button>
+  </div>
+
+  <div class="item">
+    <h3>ХАСКИ — Ледяной арбуз</h3>
+    <button onclick="addToCart('Space Drill')">Купить</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    function addToCart(itemName) {
+      tg.sendData(JSON.stringify({
+        item: itemName,
+        price: "250₽"
+      }));
+      tg.close();
+    }
+  </script>
+</body>
+</html>
